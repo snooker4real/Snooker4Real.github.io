@@ -1,5 +1,5 @@
 // Service Worker for Portfolio
-const CACHE_NAME = 'portfolio-v4';
+const CACHE_NAME = 'portfolio-v5';
 const urlsToCache = [
     '/',
     '/index.html',

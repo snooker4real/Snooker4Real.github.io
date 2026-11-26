@@ -20,7 +20,7 @@ const translations = {
             "Problem Solver",
             "Mobile App Developer"
         ],
-        heroDescription: "5+ years turning complex problems into simple, fast and intuitive products — from Spring Boot & Quarkus backends to React web and mobile apps.",
+        heroDescription: "6 years turning complex problems into simple, fast and intuitive products — from Spring Boot & Quarkus backends to React web and mobile apps.",
         viewMyWork: "View my work",
         getInTouch: "Get in touch",
         heroOpen: "Open to work",
@@ -188,7 +188,7 @@ const translations = {
             "Résolveur de problèmes",
             "Développeur Mobile"
         ],
-        heroDescription: "Plus de 5 ans à transformer des problèmes complexes en produits simples, rapides et intuitifs — des backends Spring Boot & Quarkus aux applications web et mobiles React.",
+        heroDescription: "6 ans à transformer des problèmes complexes en produits simples, rapides et intuitifs — des backends Spring Boot & Quarkus aux applications web et mobiles React.",
         viewMyWork: "Voir mes projets",
         getInTouch: "Me contacter",
         heroOpen: "Ouvert aux opportunités",
