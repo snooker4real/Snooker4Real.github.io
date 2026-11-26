@@ -39,6 +39,7 @@ const translations = {
         cvMobile: "Mobile Developer",
         cvDevOps: "DevOps Engineer",
         cvFullstack: "Full Stack Developer",
+        cvHomelab: "One-page CV · Homelab and IoT",
         cvView: "View",
         cvDownload: "Download",
 
@@ -206,6 +207,7 @@ const translations = {
         cvMobile: "Développeur Mobile",
         cvDevOps: "Ingénieur DevOps",
         cvFullstack: "Développeur Full Stack",
+        cvHomelab: "CV une page · Homelab et IoT",
         cvView: "Voir",
         cvDownload: "Télécharger",
 
