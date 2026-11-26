@@ -1,10 +1,11 @@
 // Service Worker for Portfolio
-const CACHE_NAME = 'portfolio-v2';
+const CACHE_NAME = 'portfolio-v3';
 const urlsToCache = [
     '/',
     '/index.html',
     '/assets/css/styles.css',
     '/assets/js/main.js',
+    '/assets/js/translations.js',
     '/assets/img/perfil.png',
     '/assets/img/icon-dev.svg',
     '/assets/img/icon-app.svg',

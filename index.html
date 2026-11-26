@@ -462,6 +462,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                         </ul>
                     </article>
 
+                    <article class="panel skill-cat">
+                        <h4 class="skill-cat__title"><ion-icon name="hardware-chip-outline" aria-hidden="true"></ion-icon><span data-i18n="skillsHomelab">Homelab &amp; embedded systems</span></h4>
+                        <ul class="skill-list">
+                            <li><div class="skill__row" data-i18n="skillSelfHosting">Self-hosting with Docker Compose and Dokploy</div></li>
+                            <li><div class="skill__row" data-i18n="skillMonitoring">Monitoring with Prometheus and Grafana</div></li>
+                            <li><div class="skill__row" data-i18n="skillHomeAutomation">Home automation with Home Assistant</div></li>
+                            <li><div class="skill__row" data-i18n="skillMicrocontrollers">Arduino and ESP32 prototyping in C++</div></li>
+                        </ul>
+                    </article>
+
                     <article class="panel skill-cat skill-cat--wide">
                         <h4 class="skill-cat__title"><ion-icon name="people-outline"></ion-icon><span data-i18n="skillsProfessional">Professional Skills</span></h4>
                         <ul class="skill-list">
@@ -486,32 +496,83 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
             <p class="section-lead" data-i18n="portfolioSubtitle">A selection of products, tools and platforms I have designed and built.</p>
 
-            <div class="filters" role="tablist">
-                <button class="filter is-active" type="button" data-filter="all" data-i18n="filterAll">All</button>
-                <button class="filter" type="button" data-filter="crypto" data-i18n="filterCrypto">Crypto</button>
-                <button class="filter" type="button" data-filter="e-commerce" data-i18n="filterEcommerce">E-commerce</button>
-                <button class="filter" type="button" data-filter="tools" data-i18n="filterTools">Tools</button>
-                <button class="filter" type="button" data-filter="anime" data-i18n="filterAnime">Anime</button>
-                <button class="filter" type="button" data-filter="video" data-i18n="filterVideo">Video</button>
-                <button class="filter" type="button" data-filter="productivity" data-i18n="filterProductivity">Productivity</button>
-                <button class="filter" type="button" data-filter="mobile" data-i18n="filterMobile">Mobile</button>
+            <div class="filters" role="group" aria-label="Filter projects" data-i18n-aria="filterProjects">
+                <button class="filter is-active" type="button" aria-pressed="true" data-filter="all" data-i18n="filterAll">All</button>
+                <button class="filter" type="button" aria-pressed="false" data-filter="homelab" data-i18n="filterHomelab">Homelab &amp; IoT</button>
+                <button class="filter" type="button" aria-pressed="false" data-filter="crypto" data-i18n="filterCrypto">Crypto</button>
+                <button class="filter" type="button" aria-pressed="false" data-filter="e-commerce" data-i18n="filterEcommerce">E-commerce</button>
+                <button class="filter" type="button" aria-pressed="false" data-filter="tools" data-i18n="filterTools">Tools</button>
+                <button class="filter" type="button" aria-pressed="false" data-filter="anime" data-i18n="filterAnime">Anime</button>
+                <button class="filter" type="button" aria-pressed="false" data-filter="video" data-i18n="filterVideo">Video</button>
+                <button class="filter" type="button" aria-pressed="false" data-filter="productivity" data-i18n="filterProductivity">Productivity</button>
+                <button class="filter" type="button" aria-pressed="false" data-filter="mobile" data-i18n="filterMobile">Mobile</button>
             </div>
 
             <div class="project-grid">
 
-                <article class="project" data-filter-item data-category="mobile">
+                <article class="project" data-filter-item data-category="mobile homelab">
                     <a href="https://dashboard.catchee.app/" target="_blank" rel="noopener" class="project__media">
-                        <img src="assets/img/catchee logo.jpg" alt="Catchee — mobile recruitment app" loading="lazy">
+                        <img src="assets/img/catchee logo.jpg" alt="Catchee" loading="lazy">
                         <span class="project__open"><ion-icon name="arrow-forward-outline"></ion-icon></span>
                     </a>
                     <div class="project__body">
                         <h3 class="project__title">Catchee</h3>
-                        <p class="project__cat">Mobile Recruitment App</p>
-                        <ul class="project__tags"><li>React Native</li><li>Spring Boot</li><li>PostgreSQL</li><li>AI embeddings</li></ul>
+                        <p class="project__cat" data-i18n="projectCatchee">Recruitment platform with a mobile app, web dashboard and Quarkus API</p>
+                        <ul class="project__tags"><li>React Native</li><li>Spring Boot</li><li>Quarkus</li><li>PostgreSQL</li><li>AI embeddings</li></ul>
                     </div>
                     <div class="project__foot">
                         <a href="https://play.google.com/store/apps/details?id=com.catchee.app" target="_blank" rel="noopener" class="chip"><ion-icon name="logo-google-playstore"></ion-icon> Play</a>
                         <a href="https://apps.apple.com/us/app/catchee/id6756895690" target="_blank" rel="noopener" class="chip"><ion-icon name="logo-apple"></ion-icon> App Store</a>
+                    </div>
+                </article>
+
+                <article class="project" data-filter-item data-category="homelab tools">
+                    <div class="project__media project__media--icon" aria-hidden="true"><ion-icon name="terminal-outline"></ion-icon></div>
+                    <div class="project__body">
+                        <h3 class="project__title">CTF Toolkit</h3>
+                        <p class="project__cat" data-i18n="projectCtf">Web interface and command-line tools for CTF challenges</p>
+                        <ul class="project__tags"><li>React</li><li>TypeScript</li><li>FastAPI</li><li>Typer</li><li>Docker Compose</li></ul>
+                    </div>
+                </article>
+
+                <article class="project" data-filter-item data-category="homelab">
+                    <div class="project__media project__media--icon" aria-hidden="true"><ion-icon name="football-outline"></ion-icon></div>
+                    <div class="project__body">
+                        <h3 class="project__title">Sport Discovery API</h3>
+                        <p class="project__cat" data-i18n="projectSport">Sports activity catalog and personalized recommendations</p>
+                        <ul class="project__tags"><li>Kotlin</li><li>Spring Boot</li><li>PostgreSQL</li></ul>
+                    </div>
+                    <div class="project__foot">
+                        <a href="https://github.com/snooker4real/sport-discovery-api" target="_blank" rel="noopener" class="chip" aria-label="View the Sport Discovery API repository on GitHub" data-i18n-aria="repoSport"><ion-icon name="logo-github" aria-hidden="true"></ion-icon> GitHub</a>
+                    </div>
+                </article>
+
+                <article class="project" data-filter-item data-category="homelab">
+                    <div class="project__media project__media--icon" aria-hidden="true"><ion-icon name="hardware-chip-outline"></ion-icon></div>
+                    <div class="project__body">
+                        <h3 class="project__title">ESP32 Académie</h3>
+                        <p class="project__cat" data-i18n="projectEsp32">French-language learning site for the Freenove ESP32-WROVER kit with exercises, quizzes and hands-on projects</p>
+                        <ul class="project__tags"><li>Arduino</li><li>ESP32</li><li>C++</li><li>JavaScript</li><li>Python</li></ul>
+                    </div>
+                    <div class="project__foot">
+                        <a href="https://github.com/snooker4real/esp32-academie" target="_blank" rel="noopener" class="chip" aria-label="View the ESP32 Académie repository on GitHub" data-i18n-aria="repoEsp32"><ion-icon name="logo-github" aria-hidden="true"></ion-icon> GitHub</a>
+                    </div>
+                </article>
+
+                <article class="project" data-filter-item data-category="homelab video">
+                    <div class="project__media project__media--icon" aria-hidden="true"><ion-icon name="tv-outline"></ion-icon></div>
+                    <div class="project__body">
+                        <h3 class="project__title">TVTracker</h3>
+                        <p class="project__cat" data-i18n="projectTvtracker">TV show tracker with an iOS app and a Quarkus API</p>
+                        <ul class="project__tags"><li>SwiftUI</li><li>Quarkus</li><li>PostgreSQL</li></ul>
+                    </div>
+                </article>
+
+                <article class="project" data-filter-item data-category="homelab tools">
+                    <div class="project__media project__media--icon" aria-hidden="true"><ion-icon name="school-outline"></ion-icon></div>
+                    <div class="project__body">
+                        <h3 class="project__title">Java Révisions QCM</h3>
+                        <p class="project__cat" data-i18n="projectJavaQuiz">Multiple-choice quizzes to practice Java</p>
                     </div>
                 </article>
 
@@ -626,14 +687,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     </div>
                 </article>
 
-                <article class="project" data-filter-item data-category="productivity">
+                <article class="project" data-filter-item data-category="productivity homelab">
                     <a href="https://miraculous-morning.netlify.app" target="_blank" rel="noopener" class="project__media">
-                        <img src="assets/img/miraclemorning.png" alt="Miracle Morning — habit tracking" loading="lazy">
+                        <img src="assets/img/miraclemorning.png" alt="Miraculous Morning" loading="lazy">
                         <span class="project__open"><ion-icon name="arrow-forward-outline"></ion-icon></span>
                     </a>
                     <div class="project__body">
-                        <h3 class="project__title">Miracle Morning</h3>
-                        <p class="project__cat">Productivity &amp; Habit Tracking</p>
+                        <h3 class="project__title">Miraculous Morning</h3>
+                        <p class="project__cat" data-i18n="projectMiraculousMorning">Morning routines and habit tracking</p>
                     </div>
                 </article>
 

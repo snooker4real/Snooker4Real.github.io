@@ -242,12 +242,14 @@ const filterButtons = $$('.filter');
 const filterItems = $$('[data-filter-item]');
 filterButtons.forEach(btn => {
     btn.addEventListener('click', () => {
-        filterButtons.forEach(b => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
+        filterButtons.forEach(button => {
+            const active = button === btn;
+            button.classList.toggle('is-active', active);
+            button.setAttribute('aria-pressed', String(active));
+        });
         const value = btn.dataset.filter;
         filterItems.forEach(item => {
-            const show = value === 'all' || item.dataset.category === value;
-            item.hidden = !show;
+            item.hidden = value !== 'all' && !item.dataset.category.split(' ').includes(value);
         });
     });
 });
