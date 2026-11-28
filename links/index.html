@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sudo Dodo</title>
+<meta name="description" content="Tous les liens de Jonathan Cindano, alias Sudo Dodo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f6f2;--ink:#242420;--muted:#6b6a62;--err:#b3261e;--bird:#c9b68a;--bird2:#e7dcc0;--beak:#e0873a;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1c19;--ink:#f1efe8;--muted:#a3a198;--err:#ff8a80;--bird:#c9b68a;--bird2:#efe4c8;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.4 Inter,ui-sans-serif,-apple-system,system-ui,"Segoe UI",sans-serif;min-height:100vh;padding:28px max(16px,env(safe-area-inset-left)) 40px max(16px,env(safe-area-inset-right))}
+[hidden]{display:none!important}
+main{max-width:440px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:0}
+.mono{font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace}
+.bubble{position:relative;border:1px solid var(--ink);background:var(--bg);box-shadow:2px 2px 0 var(--ink);padding:6px 10px;margin-bottom:16px;text-align:center;max-width:100%}
+.bubble:after{content:"";position:absolute;left:50%;bottom:-7px;width:8px;height:8px;background:var(--bg);border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);transform:translateX(-50%) rotate(45deg)}
+.mascot{width:120px;height:120px;object-fit:contain;image-rendering:pixelated;animation:bob 2.4s steps(2) infinite}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.meter{align-self:flex-end;display:flex;align-items:center;gap:6px;margin-top:6px;color:var(--muted)}
+.meter i{width:9px;height:9px;border:1px solid var(--ink);display:inline-block}
+.meter i.on{background:var(--ink)}
+.meter span{display:flex;gap:2px}
+hr{width:100%;border:0;border-top:1px solid var(--ink);opacity:.25;margin:10px 0 22px}
+h1{font:400 32px/1.1 Georgia,"Times New Roman",serif;margin:0 0 8px;text-align:center;text-wrap:balance}
+.sub{margin:0 0 26px;color:var(--muted);text-align:center;font-size:14px;text-wrap:balance}
+nav{width:100%;display:flex;flex-direction:column;gap:14px}
+.card{display:flex;align-items:center;gap:14px;padding:12px 15px;border:1px solid var(--ink);box-shadow:3px 3px 0 var(--ink);color:var(--ink);text-decoration:none;background:var(--bg);transition:transform .08s,box-shadow .08s}
+.card:hover,.card:focus-visible{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink);outline:none}
+.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.ico{width:40px;height:40px;flex:none;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);display:grid;place-items:center}
+.ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.txt{flex:1;min-width:0}.txt b{display:block;font-weight:600;font-size:15px}.txt small{display:block;color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.go{color:var(--muted);font-size:14px}
+.card.done .go{color:var(--ink)}
+h2.sect{align-self:flex-start;margin:26px 0 12px;font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.soc{display:flex;gap:10px;margin:0 0 4px}
+.soc a{width:40px;height:40px;border:1px solid var(--ink);display:grid;place-items:center;color:var(--ink);box-shadow:2px 2px 0 var(--ink)}
+.soc a:hover,.soc a:focus-visible{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink);outline:none}
+.soc svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.gate .x{position:absolute;top:10px;right:10px;width:36px;height:36px;margin:0;padding:0;background:var(--bg);color:var(--ink);border:1px solid var(--ink);box-shadow:none;font-size:22px;line-height:1;cursor:pointer}
+.gate .no{margin-top:10px;width:auto;padding:6px 8px;background:transparent;color:var(--muted);border:0;box-shadow:none;font:500 13px Inter,sans-serif;text-decoration:underline;cursor:pointer}
+.gate form{position:relative}
+footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
+.gate{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);overflow:auto}
+.gate form{width:100%;max-width:380px;padding:24px;background:var(--bg);border:1px solid var(--ink);box-shadow:4px 4px 0 var(--ink);display:flex;flex-direction:column;align-items:center}
+.gate h2{font:400 26px/1.15 Georgia,"Times New Roman",serif;margin:0 0 6px;text-align:center}
+.gate p{margin:0 0 14px;color:var(--muted);font-size:14px;text-align:center}
+.gate label{align-self:flex-start;font-size:13px;font-weight:500;margin:6px 0 4px}
+.gate input:not(.hp){width:100%;font:inherit;padding:10px 12px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0}
+.gate input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.gate button{margin-top:16px;width:100%;font:600 15px Inter,sans-serif;padding:12px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;box-shadow:3px 3px 0 color-mix(in srgb,var(--ink) 35%,transparent);border-radius:0}
+.gate button:disabled{opacity:.6}
+.gate .err{color:var(--err);margin:8px 0 0;min-height:1em}.gate .fine{font-size:12px;margin:10px 0 0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+@media (prefers-reduced-motion:reduce){.mascot{animation:none}.card{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="bubble mono" id="say" role="status">salut. moi c'est le dodo de Jonathan.</div>
+  <img class="mascot" src="dodo.gif" alt="" width="120" height="120">
+  <div class="meter mono" aria-live="polite"><label>CURIOSITÉ</label><span id="mt"></span></div>
+  <hr>
+  <h1>Jonathan Cindano</h1>
+  <p class="sub">Alias Sudo Dodo. Je partage ce que j'apprends en tech, simplement.</p>
+  <div class="soc" id="soc"></div>
+  <div id="cards" style="width:100%"></div>
+  <footer>chaque clic nourrit le dodo.</footer>
+</main>
+<div class="gate" id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gt">
+  <form name="linktree" id="f">
+    <button type="button" class="x" id="gx" aria-label="Fermer">×</button>
+    <img class="mascot" src="dodo.gif" alt="" width="96" height="96" style="margin-bottom:10px">
+    <h2 id="gt">La newsletter</h2>
+    <p>Mes prochaines sorties directement dans ta boîte mail. Seul l'email est obligatoire.</p>
+    <input class="hp" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label for="n">Ton prénom (facultatif)</label><input id="n" name="nom" type="text" autocomplete="given-name">
+    <label for="e">Email</label><input id="e" name="email" type="email" autocomplete="email" required>
+    <button type="submit" id="b">Je m'inscris</button>
+    <button type="button" class="no" id="gn">Non merci</button>
+    <p class="err" id="err" role="alert"></p>
+    <p class="fine">En t'inscrivant, tu acceptes de recevoir mes actualités par email. Désinscription à tout moment.</p>
+  </form>
+</div>
+<script>
+const DEMO=!location.hostname.endsWith('netlify.app'); // l'inscription réelle (API Mailchimp) n'existe que sur snookdev.netlify.app ; ailleurs la carte newsletter renvoie vers cette page
+const $=id=>document.getElementById(id);
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const IC={
+mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+pen:'<path d="M5 4h14M5 9h14M5 14h14v6l-7-3-7 3z"/>',
+cam:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/>',
+play:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9 5 3-5 3z"/>',
+note:'<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.6 2 4.2 5 4.5"/>',
+at:'<circle cx="12" cy="12" r="4"/><path d="M16 12v1.500a2.500 2.500 0 0 0 5 0V12a9 9 0 1 0-3.500 7"/>'};
+const LINKS=[
+{id:'port',n:'Portfolio',s:'Projets et réalisations',u:'https://snooker4real.github.io',i:'globe'},
+{id:'sub',n:'Substack',s:'Articles',u:'https://cindanojonathan.substack.com/',i:'pen'},
+{id:'ig',n:'Instagram',s:'@sudo.dodo',u:'https://www.instagram.com/sudo.dodo',i:'cam'},
+{id:'yt',n:'YouTube',s:'@sudododo-p7b',u:'https://youtube.com/@sudododo-p7b',i:'play'},
+{id:'tt',n:'TikTok',s:'@sudododo6',u:'https://www.tiktok.com/@sudododo6',i:'note'},
+{id:'th',n:'Threads',s:'@sudo.dodo',u:'https://www.threads.com/@sudo.dodo',i:'at'}];
+let st={name:'',seen:[]};
+try{Object.assign(st,JSON.parse(store.get('st')||'{}'))}catch(e){}
+if(!Array.isArray(st.seen))st.seen=[];
+const save=()=>store.set('st',JSON.stringify(st));
+const say=m=>{$('say').textContent=m};
+const MIAM=['miam.','encore un peu.','ça se remplit.','presque rassasié.','dernier morceau !'];
+function draw(){
+  $('mt').innerHTML=LINKS.map((l,i)=>`<i class="${i<st.seen.length?'on':''}"></i>`).join('');
+  LINKS.forEach(l=>{const c=$('c-'+l.id),d=st.seen.includes(l.id);c.classList.toggle('done',d);c.querySelector('.go').textContent=d?'✓':'↗'});
+}
+function visit(id){
+  if(st.seen.includes(id))return;
+  st.seen.push(id);save();draw();
+  say(st.seen.length===LINKS.length?'plein à craquer. merci '+(st.name||'')+' !':MIAM[Math.min(st.seen.length-1,MIAM.length-1)]);
+}
+const NEWS_URL='https://snookdev.netlify.app/links#newsletter';
+const SECTIONS=[['Newsletter',['news']],['Mes contenus',['port','sub','yt']],['Réseaux sociaux',['ig','tt','th']]];
+const byId=Object.fromEntries(LINKS.map(l=>[l.id,l]));
+const card=l=>`<a class="card" id="c-${l.id}" href="${l.u}" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[l.i]}</svg></span><span class="txt"><b>${l.n}</b><small>${l.s}</small></span><span class="go">↗</span></a>`;
+$('cards').innerHTML=SECTIONS.map(([t,ids])=>`<h2 class="sect">${t}</h2><nav aria-label="${t}" style="display:flex;flex-direction:column;gap:14px">${ids.map(i=>i==='news'?card({id:'news',n:'Recevoir ma newsletter',s:'Mes prochaines sorties par email',u:NEWS_URL,i:'mail'}):card(byId[i])).join('')}</nav>`).join('');
+$('soc').innerHTML=['ig','tt','th','yt'].map(i=>`<a href="${byId[i].u}" target="_blank" rel="noopener" aria-label="${byId[i].n}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[byId[i].i]}</svg></a>`).join('');
+LINKS.forEach(l=>$('c-'+l.id).addEventListener('click',()=>visit(l.id)));
+// newsletter : fenêtre d'inscription, seulement quand on la demande
+const subscribed=()=>store.get('ok')==='1';
+function paintNews(){const c=$('c-news');if(!c)return;c.querySelector('small').textContent=subscribed()?'Inscrit, merci !':'Mes prochaines sorties par email';c.querySelector('.go').textContent=subscribed()?'✓':'→'}
+function openGate(){if(subscribed()){say('tu es déjà inscrit'+(st.name?', '+st.name:'')+'. merci !');return}$('gate').hidden=false;$('e').focus()}
+function closeGate(){$('gate').hidden=true;store.set('no','1')}
+$('c-news').addEventListener('click',ev=>{if(DEMO)return;ev.preventDefault();openGate()});
+$('gx').onclick=closeGate;$('gn').onclick=closeGate;
+$('gate').addEventListener('click',ev=>{if(ev.target===$('gate'))closeGate()});
+addEventListener('keydown',ev=>{if(ev.key==='Escape')closeGate()});
+$('f').onsubmit=async ev=>{
+  ev.preventDefault();$('err').textContent='';$('b').disabled=true;
+  try{
+    const r=await fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('e').value.trim(),name:$('n').value.trim()})});if(!r.ok)throw 0;
+    st.name=$('n').value.trim();save();store.set('ok','1');closeGate();paintNews();say('merci'+(st.name?' '+st.name:'')+' ! à bientôt dans ta boîte mail.');
+  }catch(e){$('err').textContent="L'envoi a échoué. Vérifie ta connexion et réessaie."}
+  $('b').disabled=false;
+};
+paintNews();
+if(!DEMO&&location.hash==='#newsletter')openGate();
+// proposition unique après 15 s, jamais à l'arrivée ; une fois fermée ou inscrit, elle ne revient pas
+setTimeout(()=>{if(!DEMO&&!subscribed()&&store.get('no')!=='1'&&$('gate').hidden)openGate()},15000);
+draw();
+</script>
+</body>
+</html>
