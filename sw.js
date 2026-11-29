@@ -1,5 +1,5 @@
 // Service Worker for Portfolio
-const CACHE_NAME = 'portfolio-v5';
+const CACHE_NAME = 'portfolio-v6';
 const urlsToCache = [
     '/',
     '/index.html',
@@ -11,6 +11,11 @@ const urlsToCache = [
     '/assets/img/icon-app.svg',
     '/assets/img/icon-design.svg',
     '/assets/img/icon-btc.svg',
+    '/assets/img/companies/scalian.svg',
+    '/assets/img/companies/orange.svg',
+    '/assets/img/companies/fokus.png',
+    '/assets/img/companies/fiducial.png',
+    '/assets/img/companies/cgi.svg',
     '/assets/img/pwa/icon-192x192.png',
     '/assets/img/pwa/icon-512x512.png',
     '/manifest.json'
