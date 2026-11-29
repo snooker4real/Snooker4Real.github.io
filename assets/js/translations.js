@@ -69,6 +69,11 @@ const translations = {
         // Tech
         techStackTitle: "Technologies I work with",
 
+        // Companies
+        companiesTitle: "Companies I've worked with",
+        companyEsn: "IT consultancy",
+        companyKeyAccount: "Enterprise client",
+
         // Testimonials
         testimonialsTitle: "Testimonials",
         testimonial1Title: "Client Review",
@@ -236,6 +241,11 @@ const translations = {
 
         // Tech
         techStackTitle: "Technologies que j'utilise",
+
+        // Companies
+        companiesTitle: "Entreprises avec qui j'ai travaillé",
+        companyEsn: "ESN",
+        companyKeyAccount: "Client grand compte",
 
         // Testimonials
         testimonialsTitle: "Témoignages",

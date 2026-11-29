@@ -321,7 +321,7 @@ if (!prefersReducedMotion && 'IntersectionObserver' in window) {
         });
     }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
-    $$('.section-head, .section-lead, .about-panel, .marquee, .testimonials, .resume-grid, .skills-grid, .filters, .contact-grid, .blog-grid')
+    $$('.section-head, .section-lead, .companies, .about-panel, .marquee, .testimonials, .resume-grid, .skills-grid, .filters, .contact-grid, .blog-grid')
         .forEach(el => { el.classList.add('reveal'); revealObs.observe(el); });
 
     $$('.project').forEach((el, i) => {
